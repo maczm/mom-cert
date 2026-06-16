@@ -417,52 +417,54 @@ ctx.RY = JSON.stringify({
 
 // ============================================================
 // Validate 校验规则
+//   格式：{ "字段名": { "rule": "强制"|"一般"|"特殊", "value": [...] } }
+//   强制=红色边框, 一般=黄色边框, 特殊=不校验
 // ============================================================
-var DP_Validate = [
-    { "CHASISCETIFICATIONNO":   { "校验规则": "强制", "公告值": ["CET2024060012345","CET2024060012346"] } },
-    { "FUELTYPE":               { "校验规则": "强制", "公告值": ["柴油"] } },
-    { "EMISSIONSTANDARD":       { "校验规则": "强制", "公告值": ["国六","国六b"] } },
-    { "STEERINGMODE":           { "校验规则": "一般", "公告值": ["液压助力","电动助力"] } },
-    { "TIRENUMBER":             { "校验规则": "一般", "公告值": ["6","8","10"] } },
-    { "ZCCLASSIFY":             { "校验规则": "特殊", "公告值": ["二类"] } }
-];
+var DP_Validate = {
+    CHASISCETIFICATIONNO:   { rule: "强制", value: ["CET2024060012345","CET2024060012346"] },
+    FUELTYPE:               { rule: "强制", value: ["柴油"] },
+    EMISSIONSTANDARD:       { rule: "强制", value: ["国六","国六b"] },
+    STEERINGMODE:           { rule: "一般", value: ["液压助力","电动助力"] },
+    TIRENUMBER:             { rule: "一般", value: ["6","8","10"] },
+    ZCCLASSIFY:             { rule: "特殊",  value: ["二类"] }
+};
 
-var ZC_Validate = [
-    { "ZCCERTIFICATIONNO":      { "校验规则": "强制", "公告值": ["ZCE2024060012345","ZCE2024060012346"] } },
-    { "ZCCOLOR":                { "校验规则": "强制", "公告值": ["白色","银色"] } },
-    { "TIRENUMBER":             { "校验规则": "强制", "公告值": ["6","8"] } },
-    { "EMISSIONSTANDARD":       { "校验规则": "一般", "公告值": ["国六","国六b"] } },
-    { "STEERINGMODE":           { "校验规则": "一般", "公告值": ["液压助力"] } },
-    { "TOTALWEIGHT":            { "校验规则": "特殊", "公告值": ["18000"] } }
-];
+var ZC_Validate = {
+    ZCCERTIFICATIONNO:      { rule: "强制", value: ["ZCE2024060012345","ZCE2024060012346"] },
+    ZCCOLOR:                { rule: "强制", value: ["白色","银色"] },
+    TIRENUMBER:             { rule: "强制", value: ["6","8"] },
+    EMISSIONSTANDARD:       { rule: "一般", value: ["国六","国六b"] },
+    STEERINGMODE:           { rule: "一般", value: ["液压助力"] },
+    TOTALWEIGHT:            { rule: "特殊",  value: ["18000"] }
+};
 
-var CL_Validate = [
-    { "CarConfirmityCertNo":    { "校验规则": "强制", "公告值": ["CC2024060012345","CC2024060012346"] } },
-    { "Displacement":           { "校验规则": "强制", "公告值": ["9500","10500"] } },
-    { "FuelType":               { "校验规则": "一般", "公告值": ["柴油"] } },
-    { "MaxSpeed":               { "校验规则": "一般", "公告值": ["110","120"] } },
-    { "NumberOfAxle":           { "校验规则": "一般", "公告值": ["2","3"] } }
-];
+var CL_Validate = {
+    CarConfirmityCertNo:    { rule: "强制", value: ["CC2024060012345","CC2024060012346"] },
+    Displacement:           { rule: "强制", value: ["9500","10500"] },
+    FuelType:               { rule: "一般", value: ["柴油"] },
+    MaxSpeed:               { rule: "一般", value: ["110","120"] },
+    NumberOfAxle:           { rule: "一般", value: ["2","3"] }
+};
 
-var WX_Validate = [
-    { "VIN":                    { "校验规则": "强制", "公告值": ["LSVA10339C2123456","LSVA10339C2123457"] } },
-    { "GPSType":                { "校验规则": "强制", "公告值": ["北斗","北斗/GPS双模"] } },
-    { "SIMType":                { "校验规则": "一般", "公告值": ["中国移动4G","中国联通4G"] } },
-    { "CommunicationType":      { "校验规则": "一般", "公告值": ["4G LTE","5G"] } }
-];
+var WX_Validate = {
+    VIN:                    { rule: "强制", value: ["LSVA10339C2123456","LSVA10339C2123457"] },
+    GPSType:                { rule: "强制", value: ["北斗","北斗/GPS双模"] },
+    SIMType:                { rule: "一般", value: ["中国移动4G","中国联通4G"] },
+    CommunicationType:      { rule: "一般", value: ["4G LTE","5G"] }
+};
 
-var HB_Validate = [
-    { "EngineModel":            { "校验规则": "强制", "公告值": ["WP10H375E50","WP10H400E50"] } },
-    { "EmissionStage":          { "校验规则": "强制", "公告值": ["国六","国六b"] } },
-    { "FuelSupply":             { "校验规则": "一般", "公告值": ["高压共轨"] } },
-    { "DependLevel":            { "校验规则": "一般", "公告值": ["国六","国六b"] } }
-];
+var HB_Validate = {
+    EngineModel:            { rule: "强制", value: ["WP10H375E50","WP10H400E50"] },
+    EmissionStage:          { rule: "强制", value: ["国六","国六b"] },
+    FuelSupply:             { rule: "一般", value: ["高压共轨"] },
+    DependLevel:            { rule: "一般", value: ["国六","国六b"] }
+};
 
-var RY_Validate = [
-    { "HGZ_ZXBZ":               { "校验规则": "强制", "公告值": ["GB/T 29793-2013","GB/T 19233-2020"] } },
-    { "FuelConsumption":        { "校验规则": "一般", "公告值": ["22.0","24.5","26.0"] } },
-    { "IdleFuel":               { "校验规则": "一般", "公告值": ["2.5","2.8","3.0"] } }
-];
+var RY_Validate = {
+    HGZ_ZXBZ:               { rule: "强制", value: ["GB/T 29793-2013","GB/T 19233-2020"] },
+    FuelConsumption:        { rule: "一般", value: ["22.0","24.5","26.0"] },
+    IdleFuel:               { rule: "一般", value: ["2.5","2.8","3.0"] }
+};
 
 // ============================================================
 // 校验引擎
@@ -475,29 +477,32 @@ var RY_Validate = [
  * @param {Array}  validateArray - 校验规则数组
  * @param {Object} certDataObj   - 已解析的合格证 JSON 对象
  */
-function validateCert(prefix, validateArray, certDataObj) {
-    if (!certDataObj || !validateArray) return;
+function validateCert(prefix, validateMap, certDataObj) {
+    if (!certDataObj || !validateMap) return;
 
-    $.each(validateArray, function (_, ruleObj) {
-        var fieldName = Object.keys(ruleObj)[0];
-        var rule      = ruleObj[fieldName];
+    $.each(validateMap, function (fieldName, item) {
 
-        // "特殊" 规则暂不处理
-        if (rule["校验规则"] === "特殊") return;
+        // item.rule 为空 → 不校验
+        if (!item.rule) return;
 
         // 取合格证数据中该字段的实际值
         var actualValue = certDataObj[fieldName];
         if (actualValue === undefined) return; // 字段不存在则跳过
 
-        var allowedValues = rule["公告值"];
+        var allowedValues = item.value;
 
         // 判断实际值是否在公告值数组中
-        if (allowedValues.indexOf(actualValue) !== -1) return; // 匹配，通过
+        if (item.rule === '特殊') {
+            var cmp = (actualValue || '').substring(0, 8);
+            if (allowedValues.indexOf(cmp) !== -1) return;
+        } else {
+            if (allowedValues.indexOf(actualValue) !== -1) return; // 匹配，通过
+        }
 
         // ---- 不匹配：标记 DOM 单元格 ----
-        var cssClass = (rule["校验规则"] === "强制")
-            ? 'validate-error-force'
-            : 'validate-error-normal';
+        var cssClass = (item.rule === '一般')
+            ? 'validate-error-normal'
+            : 'validate-error-force';
 
         var $el = $(prefix + fieldName);
 
