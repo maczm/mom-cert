@@ -1,135 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="index.css">
+</head>
+<body>
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.0/dist/jquery.min.js"></script>
-<style>
-    body {
-    font-family: Verdana, Geneva, sans-serif;
-    font-size: 14px;
-    -ms-text-size-adjust: 100%;
-    -webkit-text-size-adjust: 100%;
-    margin: 0;
-
-}
-
-.main {
-    margin: 10px;
-}
-
-.tab-box {
-    width: 100%;
-    margin: 0;
-}
-
-.tab-box ul {
-    list-style-type: none;
-}
-
-.tab-box li {
-    float: left;
-    padding-right: 10px;
-    padding-left: 10px;
-    background: #ccc;
-    color: #787878;
-    height: 30px;
-    line-height: 30px;
-    text-align: center;
-    cursor: pointer;
-    margin-right: 3px;
-    font-weight: bold;
-}
-
-.tab-box li.active {
-
-    color: #000;
-}
-
-
-
-.tab-content div {
-    width: 100%;
-    height: 100%;
-    padding: 5px 0px;
-
-    clear: left;
-    display: none;
-
-}
-
-/*//注意这里设置整个容器里的div为不可见的*/
-
-.tab-box div.active-content {
-    display: block;
-}
-
-
-table {
-    border-collapse: collapse;
-    border-spacing: 0;
-}
-
-td,
-th {
-    padding: 0;
-}
-
-.pure-table {
-    border-collapse: collapse;
-    border-spacing: 0;
-    empty-cells: show;
-    border: 1px solid #000000;
-    width: 100%;
-}
-
-.pure-table caption {
-    color: #000;
-    font: italic 85%/1 arial, sans-serif;
-    padding: 1em 0;
-    text-align: center;
-}
-
-.pure-table td,
-.pure-table th {
-
-    border: 1px solid black;
-
-    font-size: inherit;
-    margin: 0;
-    overflow: visible;
-    padding: .5em 1em;
-}
-
-.pure-table thead {
-
-    color: #000;
-    text-align: left;
-    vertical-align: bottom;
-}
-
-
-
-.pure-table-bordered tbody>tr:last-child>td {
-    border-bottom-width: 0;
-}
-
-.tdName {
-    background-color: #CBCBCB;
-
-}
-
-.checkMsg {
-    color: red;
-}
-
-.orderInfo {
-    padding-top: 5px;
-    font-weight: bold;
-}
-
-.zh_type {
-    padding-top: 15px;
-}
-
-
-    
-</style>
+<script src="index.js"></script>
 <div class="main">
 	<div class="orderInfo">
 		<table align="center" style="word-break:break-all;" class="pure-table pure-table-bordered">
@@ -4791,5 +4670,7 @@ $(document).ready(function() {
 
 });
 </script>
-<!-- <div data-flx-subop="Call_StringToBarcodBase64_ZCCERTIFICATIO" /> -->
-<!-- <div data-flx-subop="Call_StringToQRCodeBase64" /> -->
+<div data-flx-subop="Call_StringToBarcodBase64_ZCCERTIFICATIO" />
+<div data-flx-subop="Call_StringToQRCodeBase64" />
+</body>
+</html>
