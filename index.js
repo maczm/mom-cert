@@ -438,50 +438,51 @@ if (__MOCK__) {
   });
 
   // ---- 校验规则（同走 $Context.inputs） ----
+  // color 为空 → 跳过；color 有值 → 直接设对应颜色边框
   ctx.DP_Validate = {
-    CHASISCETIFICATIONNO: { rule: "强制", value: ["CET2024060012345", "CET2024060012346"] },
-    FUELTYPE: { rule: "强制", value: ["柴油"] },
-    EMISSIONSTANDARD: { rule: "强制", value: ["国六", "国六b"] },
-    STEERINGMODE: { rule: "一般", value: ["液压助力", "电动助力"] },
-    TIRENUMBER: { rule: "一般", value: ["6", "8", "10"] },
-    ZCCLASSIFY: { rule: "特殊", value: ["二类"] },
+    CHASISCETIFICATIONNO: { rule: "强制", value: ["CET2024060012345", "CET2024060012346"], color: "#FF0000" },
+    FUELTYPE:             { rule: "强制", value: ["柴油"],                             color: "" },
+    EMISSIONSTANDARD:     { rule: "强制", value: ["国六", "国六b"],                     color: "" },
+    STEERINGMODE:         { rule: "一般", value: ["液压助力", "电动助力"],               color: "#FFA500" },
+    TIRENUMBER:           { rule: "一般", value: ["6", "8", "10"],                     color: "#FFA500" },
+    ZCCLASSIFY:           { rule: "特殊", value: ["二类"],                             color: "" },
   };
 
   ctx.ZC_Validate = {
-    ZCCERTIFICATIONNO: { rule: "强制", value: ["ZCE2024060012345", "ZCE2024060012346"] },
-    ZCCOLOR: { rule: "强制", value: ["白色", "银色"] },
-    TIRENUMBER: { rule: "强制", value: ["6", "8"] },
-    EMISSIONSTANDARD: { rule: "一般", value: ["国六", "国六b"] },
-    STEERINGMODE: { rule: "一般", value: ["液压助力"] },
-    TOTALWEIGHT: { rule: "特殊", value: ["18000"] },
+    ZCCERTIFICATIONNO: { rule: "强制", value: ["ZCE2024060012345", "ZCE2024060012346"], color: "#FF0000" },
+    ZCCOLOR: { rule: "强制", value: ["白色", "银色"], color: "#FF0000" },
+    TIRENUMBER: { rule: "强制", value: ["6", "8"], color: "" },
+    EMISSIONSTANDARD: { rule: "一般", value: ["国六", "国六b"], color: "#FFA500" },
+    STEERINGMODE: { rule: "一般", value: ["液压助力"], color: "" },
+    TOTALWEIGHT: { rule: "特殊", value: ["18000"], color: "#FFA500" },
   };
 
   ctx.CL_Validate = {
-    CarConfirmityCertNo: { rule: "强制", value: ["CC2024060012345", "CC2024060012346"] },
-    Displacement: { rule: "强制", value: ["9500", "10500"] },
-    FuelType: { rule: "一般", value: ["柴油"] },
-    MaxSpeed: { rule: "一般", value: ["110", "120"] },
-    NumberOfAxle: { rule: "一般", value: ["2", "3"] },
+    CarConfirmityCertNo: { rule: "强制", value: ["CC2024060012345", "CC2024060012346"], color: "#FF0000" },
+    Displacement:        { rule: "强制", value: ["9500", "10500"],                       color: "#FF0000" },
+    FuelType:            { rule: "一般", value: ["柴油"],                                color: "" },
+    MaxSpeed:            { rule: "一般", value: ["110", "120"],                          color: "#FFA500" },
+    NumberOfAxle:        { rule: "一般", value: ["2", "3"],                             color: "" },
   };
 
   ctx.WX_Validate = {
-    VIN: { rule: "强制", value: ["LSVA10339C2123456", "LSVA10339C2123457"] },
-    GPSType: { rule: "强制", value: ["北斗", "北斗/GPS双模"] },
-    SIMType: { rule: "一般", value: ["中国移动4G", "中国联通4G"] },
-    CommunicationType: { rule: "一般", value: ["4G LTE", "5G"] },
+    VIN:               { rule: "强制", value: ["LSVA10339C2123456", "LSVA10339C2123457"], color: "#FF0000" },
+    GPSType:           { rule: "强制", value: ["北斗", "北斗/GPS双模"],                     color: "#FF0000" },
+    SIMType:           { rule: "一般", value: ["中国移动4G", "中国联通4G"],                   color: "#FFA500" },
+    CommunicationType: { rule: "一般", value: ["4G LTE", "5G"],                           color: "" },
   };
 
   ctx.HB_Validate = {
-    EngineModel: { rule: "强制", value: ["WP10H375E50", "WP10H400E50"] },
-    EmissionStage: { rule: "强制", value: ["国六", "国六b"] },
-    FuelSupply: { rule: "一般", value: ["高压共轨"] },
-    DependLevel: { rule: "一般", value: ["国六", "国六b"] },
+    EngineModel:   { rule: "强制", value: ["WP10H375E50", "WP10H400E50"], color: "#FF0000" },
+    EmissionStage: { rule: "强制", value: ["国六", "国六b"],               color: "" },
+    FuelSupply:    { rule: "一般", value: ["高压共轨"],                    color: "#FFA500" },
+    DependLevel:   { rule: "一般", value: ["国六", "国六b"],               color: "" },
   };
 
   ctx.RY_Validate = {
-    HGZ_ZXBZ: { rule: "强制", value: ["GB/T 29793-2013", "GB/T 19233-2020"] },
-    FuelConsumption: { rule: "一般", value: ["22.0", "24.5", "26.0"] },
-    IdleFuel: { rule: "一般", value: ["2.5", "2.8", "3.0"] },
+    HGZ_ZXBZ:       { rule: "强制", value: ["GB/T 29793-2013", "GB/T 19233-2020"], color: "#FF0000" },
+    FuelConsumption: { rule: "一般", value: ["22.0", "24.5", "26.0"],               color: "" },
+    IdleFuel:        { rule: "一般", value: ["2.5", "2.8", "3.0"],                  color: "#FFA500" },
   };
 } else {
   // __MOCK__ 结束，进入生产模式
@@ -533,33 +534,13 @@ function safeParse(jsonStr) {
  * @param {Object} certDataObj   - 已解析的合格证 JSON 对象
  */
 function validateCert(prefix, validateMap, certDataObj) {
-  if (!certDataObj || !validateMap) return;
+  if (!validateMap) return;
 
   $.each(validateMap, function (fieldName, item) {
-    // item.rule 为空 → 不校验
-    if (!item.rule) return;
-
-    // 取合格证数据中该字段的实际值
-    var actualValue = certDataObj[fieldName];
-    if (actualValue === undefined || actualValue === null) return; // 字段不存在则跳过
-
-    // 统一转为字符串，避免数字/布尔类型与公告值数组（字符串）indexOf 严格相等匹配失败
-    var strValue = String(actualValue);
-    var allowedValues = item.value;
-
-    // 判断实际值是否在公告值数组中
-    if (item.rule === "特殊") {
-      var cmp = strValue.substring(0, 8);
-      if (allowedValues.indexOf(cmp) !== -1) return;
-    } else {
-      if (allowedValues.indexOf(strValue) !== -1) return; // 匹配，通过
-    }
-
-    // ---- 不匹配：标记 DOM 单元格 ----
-    var cssClass = item.rule === "一般" ? "validate-error-normal" : "validate-error-force";
+    // color 为空 → 跳过
+    if (!item.color) return;
 
     var $el = $(prefix + fieldName);
-
     if (!$el.length) return; // DOM 元素不存在则跳过
 
     // 如果是 span，找最近父级 td/th
@@ -575,8 +556,9 @@ function validateCert(prefix, validateMap, certDataObj) {
     }
     if (!$cell.length) return;
 
-    $cell.addClass(cssClass);
-    $cell.attr("data-vld-values", JSON.stringify(allowedValues));
+    // 直接用 color 设置边框
+    $cell.css("border", "3px solid " + item.color);
+    $cell.attr("data-vld-values", JSON.stringify(item.value || []));
     $cell.attr("title", ""); // 清除原生 title 避免冲突
   });
 }
