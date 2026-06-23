@@ -563,9 +563,15 @@ function validateCert(prefix, validateMap, certDataObj) {
     if (!$el.length) return; // DOM 元素不存在则跳过
 
     // 如果是 span，找最近父级 td/th
+    // 若父单元格有多个带 id 的 span，边框精确到 span 自身；否则整格高亮
     var $cell = $el;
     if (!$el.is("td") && !$el.is("th")) {
-      $cell = $el.closest("td, th");
+      var $parentCell = $el.closest("td, th");
+      if ($parentCell.length && $parentCell.find("span[id]").length > 1) {
+        $cell = $el;
+      } else {
+        $cell = $parentCell;
+      }
     }
     if (!$cell.length) return;
 
