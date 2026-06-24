@@ -7,8 +7,7 @@
  *   1. 同步：$Context.inputs 赋值（页面加载时立即执行）
  *   2. 异步：$(document).ready + setTimeout → 校验引擎（DOM 填充后执行）
  */
-var __DEV__ = window.__DEV__ || false;
-var __MOCK__ = window.__MOCK__ !== false; // 默认 true（本地开发），生产设 false 跳过 Mock 数据
+var __DEV__ = true; // true=本地开发(Mock数据+调试日志)，false=生产环境
 
 /**
  * 校验开关配置
@@ -29,7 +28,7 @@ var VALIDATION_SWITCH = window.VALIDATION_SWITCH || {
   RY: { ZC: true, CS: true }, // 燃油消耗（按车型 ZC/CS）
 };
 
-if (__MOCK__) {
+if (__DEV__) {
   // ============================================================
   // $Context - 通信桥接对象（Mock 模式）
   // ============================================================
@@ -439,53 +438,54 @@ if (__MOCK__) {
 
   // ---- 校验规则（同走 $Context.inputs） ----
   // color 为空 → 跳过；color 有值 → 直接设对应颜色边框
-  ctx.DP_Validate = {
+  // 与生产一致：JSON 字符串，由 safeParse 解析
+  ctx.DP_Validate = JSON.stringify({
     CHASISCETIFICATIONNO: { rule: "强制", value: ["CET2024060012345", "CET2024060012346"], color: "#FF0000" },
     FUELTYPE:             { rule: "强制", value: ["柴油"],                             color: "" },
     EMISSIONSTANDARD:     { rule: "强制", value: ["国六", "国六b"],                     color: "" },
     STEERINGMODE:         { rule: "一般", value: ["液压助力", "电动助力"],               color: "#FFA500" },
     TIRENUMBER:           { rule: "一般", value: ["6", "8", "10"],                     color: "#FFA500" },
     ZCCLASSIFY:           { rule: "特殊", value: ["二类"],                             color: "" },
-  };
+  });
 
-  ctx.ZC_Validate = {
+  ctx.ZC_Validate = JSON.stringify({
     ZCCERTIFICATIONNO: { rule: "强制", value: ["ZCE2024060012345", "ZCE2024060012346"], color: "#FF0000" },
     ZCCOLOR: { rule: "强制", value: ["白色", "银色"], color: "#FF0000" },
     TIRENUMBER: { rule: "强制", value: ["6", "8"], color: "" },
     EMISSIONSTANDARD: { rule: "一般", value: ["国六", "国六b"], color: "#FFA500" },
     STEERINGMODE: { rule: "一般", value: ["液压助力"], color: "" },
     TOTALWEIGHT: { rule: "特殊", value: ["18000"], color: "#FFA500" },
-  };
+  });
 
-  ctx.CL_Validate = {
+  ctx.CL_Validate = JSON.stringify({
     CarConfirmityCertNo: { rule: "强制", value: ["CC2024060012345", "CC2024060012346"], color: "#FF0000" },
     Displacement:        { rule: "强制", value: ["9500", "10500"],                       color: "#FF0000" },
     FuelType:            { rule: "一般", value: ["柴油"],                                color: "" },
     MaxSpeed:            { rule: "一般", value: ["110", "120"],                          color: "#FFA500" },
     NumberOfAxle:        { rule: "一般", value: ["2", "3"],                             color: "" },
-  };
+  });
 
-  ctx.WX_Validate = {
+  ctx.WX_Validate = JSON.stringify({
     VIN:               { rule: "强制", value: ["LSVA10339C2123456", "LSVA10339C2123457"], color: "#FF0000" },
     GPSType:           { rule: "强制", value: ["北斗", "北斗/GPS双模"],                     color: "#FF0000" },
     SIMType:           { rule: "一般", value: ["中国移动4G", "中国联通4G"],                   color: "#FFA500" },
     CommunicationType: { rule: "一般", value: ["4G LTE", "5G"],                           color: "" },
-  };
+  });
 
-  ctx.HB_Validate = {
+  ctx.HB_Validate = JSON.stringify({
     EngineModel:   { rule: "强制", value: ["WP10H375E50", "WP10H400E50"], color: "#FF0000" },
     EmissionStage: { rule: "强制", value: ["国六", "国六b"],               color: "" },
     FuelSupply:    { rule: "一般", value: ["高压共轨"],                    color: "#FFA500" },
     DependLevel:   { rule: "一般", value: ["国六", "国六b"],               color: "" },
-  };
+  });
 
-  ctx.RY_Validate = {
+  ctx.RY_Validate = JSON.stringify({
     HGZ_ZXBZ:       { rule: "强制", value: ["GB/T 29793-2013", "GB/T 19233-2020"], color: "#FF0000" },
     FuelConsumption: { rule: "一般", value: ["22.0", "24.5", "26.0"],               color: "" },
     IdleFuel:        { rule: "一般", value: ["2.5", "2.8", "3.0"],                  color: "#FFA500" },
-  };
+  });
 } else {
-  // __MOCK__ 结束，进入生产模式
+  // __DEV__ 结束，进入生产模式
 
   // ============================================================
   // 生产模式：$Context 由宿主容器注入，此处做防御性检查
@@ -497,7 +497,7 @@ if (__MOCK__) {
   if (!$Context.inputs) {
     $Context.inputs = {};
   }
-} // __MOCK__ / else
+} // __DEV__ / else
 
 // ============================================================
 // Validate 校验规则
@@ -506,7 +506,7 @@ if (__MOCK__) {
 //
 //   校验规则通过 $Context.inputs.*_Validate 下发：
 //     $Context.inputs.DP_Validate / ZC_Validate / CL_Validate / WX_Validate / HB_Validate / RY_Validate
-//   Mock 模式下在 __MOCK__ 块内赋值，生产模式由宿主容器注入。
+//   Mock 模式下在 __DEV__ 块内赋值，生产模式由宿主容器注入。
 // ============================================================
 
 // ============================================================
@@ -534,14 +534,25 @@ function safeParse(jsonStr) {
  * @param {Object} certDataObj   - 已解析的合格证 JSON 对象
  */
 function validateCert(prefix, validateMap, certDataObj) {
-  if (!validateMap) return;
+  // 防御：若为 JSON 字符串则先解析（服务端注入场景）
+  if (typeof validateMap === "string") {
+    validateMap = safeParse(validateMap);
+  }
+  if (!validateMap || typeof validateMap !== "object") return;
 
-  $.each(validateMap, function (fieldName, item) {
-    // color 为空 → 跳过
-    if (!item.color) return;
+  // 使用 Object.keys 替代 $.each，避免 jQuery isArrayLike 内部
+  // "length" in obj 对 null/undefined/非预期类型抛出 TypeError
+  var fields = Object.keys(validateMap);
+  for (var i = 0; i < fields.length; i++) {
+    var fieldName = fields[i];
+    var item = validateMap[fieldName];
+    if (!item || typeof item !== "object") continue;
+
+    // color 为空 → 跳过（服务端已预计算 color）
+    if (!item.color) continue;
 
     var $el = $(prefix + fieldName);
-    if (!$el.length) return; // DOM 元素不存在则跳过
+    if (!$el.length) continue; // DOM 元素不存在则跳过
 
     // 如果是 span，找最近父级 td/th
     // 若父单元格有多个带 id 的 span，边框精确到 span 自身；否则整格高亮
@@ -554,13 +565,13 @@ function validateCert(prefix, validateMap, certDataObj) {
         $cell = $parentCell;
       }
     }
-    if (!$cell.length) return;
+    if (!$cell.length) continue;
 
     // 直接用 color 设置边框
     $cell.css("border", "3px solid " + item.color);
     $cell.attr("data-vld-values", JSON.stringify(item.value || []));
     $cell.attr("title", ""); // 清除原生 title 避免冲突
-  });
+  }
 }
 
 /**
@@ -606,7 +617,8 @@ function validateHB() {
   var template = data[vehicleType];
   if (!template) return;
 
-  validateCert(prefix, $Context.inputs.HB_Validate, template);
+  var hbVld = safeParse($Context.inputs.HB_Validate);
+  if (hbVld) validateCert(prefix, hbVld, template);
 }
 
 /**
@@ -626,7 +638,8 @@ function validateRY() {
   var template = data[vehicleType];
   if (!template) return;
 
-  validateCert("#ry_", $Context.inputs.RY_Validate, template);
+  var ryVld = safeParse($Context.inputs.RY_Validate);
+  if (ryVld) validateCert("#ry_", ryVld, template);
 }
 
 /**
@@ -639,28 +652,32 @@ function runAllValidations() {
   // DP - 底盘
   if (VALIDATION_SWITCH.DP && ctx.DP) {
     var dpData = safeParse(ctx.DP);
-    if (dpData) validateCert("#dp_", $Context.inputs.DP_Validate, dpData);
+    var dpVld = safeParse(ctx.DP_Validate);
+    if (dpData && dpVld) validateCert("#dp_", dpVld, dpData);
   }
 
   // ZC - 整车
   if (VALIDATION_SWITCH.ZC && ctx.ZC) {
     var zcData = safeParse(ctx.ZC);
-    if (zcData) validateCert("#zc_", $Context.inputs.ZC_Validate, zcData);
+    var zcVld = safeParse(ctx.ZC_Validate);
+    if (zcData && zcVld) validateCert("#zc_", zcVld, zcData);
   }
 
   // CL - 一致性（电动用 #cl_dd_ 前缀）
   if (VALIDATION_SWITCH.CL && ctx.CL) {
     var clData = safeParse(ctx.CL);
-    if (clData) {
+    var clVld = safeParse(ctx.CL_Validate);
+    if (clData && clVld) {
       var clPrefix = modeType === "电动" ? "#cl_dd_" : "#cl_";
-      validateCert(clPrefix, $Context.inputs.CL_Validate, clData);
+      validateCert(clPrefix, clVld, clData);
     }
   }
 
   // WX - 卫星定位
   if (VALIDATION_SWITCH.WX && ctx.WX) {
     var wxData = safeParse(ctx.WX);
-    if (wxData) validateCert("#wx_", $Context.inputs.WX_Validate, wxData);
+    var wxVld = safeParse(ctx.WX_Validate);
+    if (wxData && wxVld) validateCert("#wx_", wxVld, wxData);
   }
 
   // HB - 环保（嵌套结构，子开关在 validateHB 内部按车型判断）
