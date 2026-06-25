@@ -21,7 +21,7 @@ for (int i = 0; i < A.Length; i++)
 
     var valArr = D[i].Split(',');
     if (E[i] == "QH0091")
-        valArr = new[] { valArr[0].Split('/')[0] };
+        valArr = valArr.Select(v => v.Split('/')[0]).ToArray();
 
     dict[A[i]] = new
     {
@@ -64,12 +64,6 @@ foreach (var prop in obj2)
 
     // ---- field 预处理 ----
     var cmpArr = valueArr.Select(v => v.ToString()).ToArray();
-    if (field == "QH0091")
-    {
-        target = target.Split('/')[0];
-        cmpArr = new[] { cmpArr[0].Split('/')[0] };
-        obj1[key]["value"] = new Newtonsoft.Json.Linq.JArray(cmpArr);
-    }
 
     // ---- 比对 ----
     var found = false;
